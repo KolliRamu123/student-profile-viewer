@@ -1,0 +1,31 @@
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #1976d2;
+ 
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+header div {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#nav-link-1,
+#nav-link-2,
+#nav-link-3 {
+  color: white;
+  margin-right: 15px;
+  text-decoration: none;
+}
+
+#nav-link-3 {
+  margin-right: 0;
+}

@@ -1,0 +1,33 @@
+<!-- Only one card is shown at a time based on the route -->
+<app-header></app-header>
+<main>
+<div class="background-overlay">
+  <div class="back-btn-wrapper">
+    <button class="back-btn" (click)="goBack()">← Back</button>
+  </div>
+<div *ngIf="getstudent1()" class="student-detail-card">
+  <h2>{{ student1.name }}</h2>
+  <p>Age: {{ student1.age }}</p>
+  <p>Course: {{ student1.course }}</p>
+  <button (click)="likeStudent()">Like</button>
+  <span>{{ student1.likes }} likes</span>
+</div>
+
+<div *ngIf="getstudent2()" class="student-detail-card">
+  <h2>{{ student2.name }}</h2>
+  <p>Age: {{ student2.age }}</p>
+  <p>Course: {{ student2.course }}</p>
+  <button (click)="likeStudent()">Like</button>
+  <span>{{ student2.likes }} likes</span>
+</div>
+
+<div *ngIf="getstudent3()" class="student-detail-card">
+  <h2>{{ student3.name }}</h2>
+  <p>Age: {{ student3.age }}</p>
+  <p>Course: {{ student3.course }}</p>
+  <button (click)="likeStudent()">Like</button>
+  <span>{{ student3.likes }} likes</span>
+</div>
+</div>
+</main>
+<app-footer></app-footer>

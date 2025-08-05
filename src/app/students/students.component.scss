@@ -1,0 +1,179 @@
+/* === Updated background-overlay === */
+.background-overlay {
+  position: relative;
+  min-height: 100vh;
+  background-image: url('../../assets/images/image2.png'); /* Ensure path is correct */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding-top: 6rem; /* Added space to avoid header collision */
+  padding-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  z-index: 0;
+}
+
+/* === Blur overlay limited to main content === */
+.background-overlay::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(5px);
+  z-index: 1;
+  pointer-events: none;
+  transition: background-color 0.3s;
+}
+
+/* === Content area stays above blur === */
+.background-overlay .row {
+  position: relative;
+  z-index: 2;
+  padding-top: 1rem;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2rem;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* === Back button positioned below header === */
+.back-btn-wrapper {
+  position: absolute;
+  top: 5rem; /* Adjusted to prevent overlap with header */
+  left: 2rem;
+  z-index: 3;
+}
+
+/* === Card styling remains the same === */
+.card {
+  flex: 0 1 360px;
+  width: 360px;
+  min-height: 420px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.98) 70%, #e3f0fd 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: box-shadow 0.3s, transform 0.3s, background 0.3s;
+  border: 1px solid #e3eaf3;
+}
+
+.card:hover {
+  box-shadow: 0 16px 40px rgba(25,118,210,0.20), 0 2px 8px rgba(0,0,0,0.12);
+  transform: translateY(-8px) scale(1.045);
+  background: linear-gradient(135deg, #f5faff 70%, #e3f0fd 100%);
+}
+
+.card-title, .card h5 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  color: #1976d2;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.card-text {
+  font-size: 1.08rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.view-btn {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  outline: none;
+}
+
+.view-btn:hover,
+.view-btn:focus {
+  background: #1250a3;
+  transform: scale(1.06);
+}
+
+.back-btn {
+  background: rgba(255,255,255,0.94);
+  color: #1976d2;
+  border: none;
+  border-radius: 24px;
+  padding: 0.8rem 1.7rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+  outline: none;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.back-btn:hover,
+.back-btn:focus {
+  background: #1976d2;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(25, 118, 210, 0.16);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* === Shift first card slightly to the right to avoid back button === */
+.background-overlay .row .card:first-child {
+  margin-left: 2rem;
+}
+
+/* === Footer z-index to stay above blurred background === */
+footer {
+  position: relative;
+  z-index: 5;
+}
+
+/* === Responsive adjustments === */
+@media (max-width: 1200px) {
+  .background-overlay .row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .card {
+    flex: 1 1 320px;
+    width: 90%;
+    max-width: 400px;
+    margin-bottom: 1.5rem;
+  }
+
+  .background-overlay .row .card:first-child {
+    margin-left: 0; /* Reset left margin on smaller screens */
+  }
+}
+
+@media (max-width: 600px) {
+  .back-btn-wrapper {
+    top: 1rem;
+    left: 1rem;
+  }
+
+  .card {
+    padding: 1.2rem 0.8rem;
+  }
+}

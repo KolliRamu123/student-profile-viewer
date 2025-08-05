@@ -1,0 +1,110 @@
+:host {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  background-image: url('../../assets/images/image3.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  /* Optionally add a subtle base color for extra contrast */
+  background-color: #1e293b;
+}
+
+:host::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  /* Make overlay darker and add a subtle blur for card readability */
+  background: rgba(30, 41, 59, 0.82);
+  backdrop-filter: blur(2.5px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.back-btn-wrapper {
+  position: absolute;
+  padding-top:40px ;
+  top: 2.5rem;
+  left: 2.5rem;
+  z-index: 2;
+}
+
+.back-btn {
+  background: rgba(255,255,255,0.96);
+  color: #3b82f6;
+  border: none;
+  border-radius: 24px;
+  padding: 0.85rem 2rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  box-shadow: 0 2px 12px rgba(30,41,59,0.13);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+  outline: none;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.back-btn:hover,
+.back-btn:focus {
+  background: #3b82f6;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(59,130,246,0.18);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.student-detail-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.99);
+  backdrop-filter: blur(3px);
+  border-radius: 22px;
+  box-shadow: 0 12px 40px rgba(30, 41, 59, 0.22), 0 2px 8px rgba(44, 62, 80, 0.10);
+  padding: 40px 36px 32px 36px;
+  max-width: 520px;
+  min-width: 340px;
+  min-height: 440px;
+  /* Shift card further right for visual balance with back button */
+  margin-left: 12rem;
+  text-align: center;
+  transition: box-shadow 0.25s, transform 0.22s, border-color 0.22s;
+  border: 2.5px solid #3b82f6;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.student-detail-card:hover {
+  box-shadow: 0 20px 56px rgba(44, 62, 80, 0.26), 0 4px 16px rgba(44, 62, 80, 0.13);
+  transform: translateY(-10px) scale(1.045);
+  border-color: #818cf8;
+}
+
+/* ...rest of your card styles... */
+
+@media (max-width: 1200px) {
+  .student-detail-card {
+    margin-left: 2rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .student-detail-card {
+    margin-left: 0;
+    max-width: 97vw;
+    padding: 24px 8px 18px 8px;
+  }
+  .back-btn-wrapper {
+    top: 1rem;
+    left: 1rem;
+  }
+  :host {
+    justify-content: center;
+  }
+}

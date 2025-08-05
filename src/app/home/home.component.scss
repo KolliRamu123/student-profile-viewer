@@ -1,0 +1,76 @@
+:host {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 48px;
+  background-image: 
+    linear-gradient(rgba(240,248,255,0.85), rgba(224,247,255,0.75)), 
+    url('../../assets/images/image.png'); /* Use a high-res image if possible */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: #e0f7ff; 
+  position: relative;
+  box-sizing: border-box;
+  /* Optional: subtle shadow for content contrast */
+  box-shadow: 0 4px 32px rgba(0,0,0,0.10);
+}
+
+h1 {
+  color: #003366; 
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+p {
+  color: #222;
+  font-size: 1.22rem;
+  max-width: 600px;
+  margin-bottom: 34px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  line-height: 1.7;
+}
+
+button {
+  background-color: #007acc;
+  color: #fff;
+  border: none;
+  border-radius: 22px;
+  padding: 0.85rem 2.2rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.10);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  outline: none;
+  letter-spacing: 0.5px;
+}
+
+button:hover,
+button:focus {
+  background-color: #005fa3;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 24px rgba(0,122,204,0.13);
+}
+
+@media (max-width: 700px) {
+  :host {
+    padding: 36px 16px;
+    align-items: center;
+  }
+  h1 {
+    font-size: 2rem;
+    text-align: center;
+  }
+  p {
+    font-size: 1rem;
+    text-align: center;
+  }
+}
